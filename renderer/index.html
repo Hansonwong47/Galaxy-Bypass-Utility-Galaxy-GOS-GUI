@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com;">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<title>Galaxy Bypass Utility</title>
+</head>
+<body>
+
+<div id="titlebar">
+  <span id="titlebar-text">Galaxy Bypass Utility</span>
+  <div id="titlebar-controls">
+    <button id="btn-minimize" aria-label="Minimize" class="titlebar-btn">
+      <svg width="12" height="12" viewBox="0 0 12 12"><rect y="5" width="12" height="1.5" rx="0.75" fill="currentColor"/></svg>
+    </button>
+    <button id="btn-close" aria-label="Close" class="titlebar-btn titlebar-btn-close">
+      <svg width="12" height="12" viewBox="0 0 12 12"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<main id="app">
+  <header id="status-bar">
+    <div id="status-indicator">
+      <span id="status-dot" class="dot-muted"></span>
+      <div id="status-info">
+        <span id="status-label">Waiting for device</span>
+        <span id="status-device" class="hidden"></span>
+      </div>
+    </div>
+    <span id="status-transport" class="hidden"></span>
+  </header>
+
+  <div id="action-zone">
+    <button id="btn-disable" class="action-btn primary" disabled>
+      <span class="btn-label">Disable GOS & Game Tools</span>
+      <span class="btn-progress hidden">
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+      </span>
+    </button>
+    <button id="btn-restore" class="action-btn" disabled>
+      <span class="btn-label">Restore GOS & Game Tools</span>
+      <span class="btn-progress hidden">
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+        <span class="progress-dot"></span>
+      </span>
+    </button>
+  </div>
+
+  <div id="log-console" aria-live="polite" aria-label="Command output log">
+    <div class="log-line log-info">
+      <span class="log-prefix">$</span>
+      <span class="log-text">adb start-server</span>
+    </div>
+    <div class="log-line log-muted">
+      <span class="log-prefix"></span>
+      <span class="log-text">Starting ADB server...</span>
+    </div>
+    <div class="log-line log-muted">
+      <span class="log-prefix"></span>
+      <span class="log-text">Connect your Samsung device via USB or Wi-Fi to begin</span>
+    </div>
+  </div>
+
+  <footer id="footer">
+    <span>v2.0.0</span>
+    <span class="footer-sep"></span>
+    <span id="footer-adb-status">ADB ready</span>
+  </footer>
+</main>
+
+<template id="tmpl-log-line">
+  <div class="log-line">
+    <span class="log-prefix"></span>
+    <span class="log-text"></span>
+  </div>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
